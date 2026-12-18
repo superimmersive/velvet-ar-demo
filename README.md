@@ -6,7 +6,7 @@ Pages
 - `index.html` — home
 - `sofas.html` — catalogue with finish filter and quote cart
 - `chesterfield-sofa-cocoa-leather.html` — product page, QR badge bottom right of the image on desktop, "View in AR" on touch screens
-  - On desktop, hovering the QR fades it out and fades in a "View in 3D" pill. Clicking it opens Superimmersive's 3D viewer in a modal on the same page, via their embed script (`https://ar.superimmersive.io/embed.js`) and `SuperimmersiveViewer.open("32a5c279-9620-42a8-a7d0-013760273643")` in `app.js`. If that script fails to load, the click opens the standalone viewer in a new tab.
+  - On desktop, hovering the QR fades it out and fades in a square, same-size "View in 3D" button. Clicking it opens Superimmersive's 3D viewer in a modal on the same page, via their embed script (`https://ar.superimmersive.io/embed.js`) and `SuperimmersiveViewer.open("32a5c279-9620-42a8-a7d0-013760273643")` in `app.js`. If that script fails to load, the click opens the standalone viewer in a new tab.
 
 Open `index.html` directly, or serve the folder:
 
