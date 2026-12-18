@@ -93,7 +93,7 @@ p { margin: 0; }
 .site-head {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 120;
   background: rgba(251, 248, 243, .94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -457,7 +457,7 @@ body.force-ar .ar-badge[data-ar]:not([hidden]) { display: inline-flex; }
 .deliver svg { width: 20px; height: 20px; stroke: var(--brass); fill: none; stroke-width: 1.4; flex: none; }
 
 /* Cart drawer / modal ---------------------------------------------------- */
-.scrim { position: fixed; inset: 0; background: rgba(20, 14, 10, .5); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 90; }
+.scrim { position: fixed; inset: 0; background: #140e0a; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 115; }
 .scrim.on { opacity: 1; pointer-events: auto; }
 
 .drawer {
@@ -547,11 +547,22 @@ body.force-ar .ar-badge[data-ar]:not([hidden]) { display: inline-flex; }
     font-size: .9rem;
     transform: translateX(102%);
     transition: transform .35s var(--ease);
-    z-index: 95;
-    box-shadow: var(--shadow-lg);
+    z-index: 130;
+    background: #f8f4ec;
+    color: #211a15;
+    opacity: 1;
+    isolation: isolate;
+    border-left: 1px solid rgba(42, 33, 26, .12);
+    box-shadow: -18px 0 42px rgba(26, 20, 16, .22);
   }
   .nav.on { transform: none; }
-  .nav a { padding-block: 12px; border-bottom: 1px solid var(--line); }
+  .nav.on { background: #f8f4ec !important; }
+  /* Keep the menu's own toggle above its full-height panel. */
+  .site-head:has(.nav.on) { z-index: 140; }
+  .site-head:has(.nav.on) .head-tools { position: relative; z-index: 132; }
+  .site-head:has(.nav.on) .burger { color: #211a15; background: #f8f4ec; border-color: #d8cec0; }
+  .nav a { color: #211a15 !important; opacity: 1 !important; padding-block: 12px; border-bottom: 1px solid #d8cec0; }
+  .nav a:hover, .nav a[aria-current] { color: #211a15 !important; }
 }
 
 @media (max-width: 720px) {
@@ -574,4 +585,46 @@ body.force-ar .ar-badge[data-ar]:not([hidden]) { display: inline-flex; }
 @media (max-width: 460px) {
   .grid { grid-template-columns: 1fr; }
   .hero-actions .btn { width: 100%; }
+}
+
+/* Slim menu readability and control layering */
+@media (max-width: 900px) {
+  .site-head:has(.nav.on) { z-index: 140 !important; }
+  .site-head:has(.nav.on) .head-tools { position: relative; z-index: 132 !important; }
+  .site-head .nav.on {
+    background-color: #f8f4ec !important;
+    color: #211a15 !important;
+  }
+  .site-head .nav.on a,
+  .site-head .nav.on a:hover,
+  .site-head .nav.on a[aria-current] {
+    color: #211a15 !important;
+    opacity: 1 !important;
+  }
+  .site-head:has(.nav.on) .burger {
+    color: #211a15 !important;
+    background: #f8f4ec !important;
+    border-color: #d8cec0 !important;
+  }
+}
+
+/* Menu panel must sit above scrim; links and toggle share opaque header layer. */
+@media (max-width: 900px) {
+ .scrim.on { z-index: 115 !important; }
+ .site-head:has(.nav.on) { z-index: 140 !important; }
+ .site-head .nav.on { z-index: 150 !important; background: #f8f4ec !important; color: #211a15 !important; }
+ .site-head .nav.on a { color: #211a15 !important; opacity: 1 !important; }
+ .site-head:has(.nav.on) .head-tools { position: relative; z-index: 151 !important; }
+ .site-head:has(.nav.on) .burger { position: relative; z-index: 152 !important; color: #211a15 !important; background: #f8f4ec !important; border: 1px solid #d8cec0 !important; }
+}
+
+/* The header's backdrop blur makes it the containing block for the fixed menu,
+   so give the open panel the full viewport height instead of the header height. */
+@media (max-width: 900px) {
+  .site-head .nav {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 }
