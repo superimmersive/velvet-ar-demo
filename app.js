@@ -172,6 +172,22 @@
     if (/[?&]ar=1/.test(location.search)) document.body.classList.add('force-ar');
   }
 
+  /* "View in 3D" button --------------------------------------------------- */
+  /* Desktop hover on the QR reveals this button. Superimmersive's embed
+     script opens its viewer in a modal on this page; if that script did not
+     load, fall back to the standalone viewer in a new tab. */
+  var viewerModelId = '32a5c279-9620-42a8-a7d0-013760273643';
+  var view3dBtn = document.querySelector('[data-ar3d]');
+  if (view3dBtn) {
+    view3dBtn.addEventListener('click', function () {
+      if (window.SuperimmersiveViewer && typeof window.SuperimmersiveViewer.open === 'function') {
+        window.SuperimmersiveViewer.open(viewerModelId);
+      } else {
+        window.open('https://ar.superimmersive.io/view?model=' + encodeURIComponent(viewerModelId), '_blank', 'noopener');
+      }
+    });
+  }
+
   /* Filters --------------------------------------------------------------- */
   var grid = document.querySelector('[data-grid]');
   if (grid) {
