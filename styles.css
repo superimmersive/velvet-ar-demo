@@ -442,10 +442,9 @@ p { margin: 0; }
   opacity: 0;
   pointer-events: none;
   transform: translateY(3px) scale(.94);
-  transition: opacity .24s var(--ease), transform .3s var(--ease), background .25s var(--ease);
+  transition: opacity .24s var(--ease), transform .3s var(--ease);
 }
 .ar3d-badge img { width: 24px; height: 24px; aspect-ratio: auto; object-fit: contain; display: block; }
-.ar3d-badge:hover { background: var(--cream); }
 .ar3d-badge:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 @media (hover: hover) and (pointer: fine) {
